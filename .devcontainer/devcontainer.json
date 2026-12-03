@@ -1,5 +1,5 @@
 {
-  "name": "ADET M5A1 - Dart",
+  "name": "Campus Bike Hire - Dart",
   "image": "dart:stable",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {},

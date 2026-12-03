@@ -13,6 +13,8 @@ dart pub get
 dart run lib/main.dart
 ```
 
+Use the [Dart syntax reference](DART_REFERENCE.md) if you need to look up parsing, loops, or formatting while you work.
+
 ## What to fix
 
 1. **Fix the Cargo rate.** Run a one-hour Cargo booking. Compare the gross amount with the rental menu and correct the rate.

@@ -100,8 +100,8 @@ void main() {
       print('Discount: ${money(discount)}');
       print('Service charge: ${money(service)}');
       print('Amount payable: ${money(payable)}');
-      print('Cash: ${money(cash * 100)}');
-      print('Change: ${money(cash * 100 - payable)}');
+      print('Cash: PHP ${cash.toStringAsFixed(2)}');
+      print('Change: PHP ${(cash - payable / 100).toStringAsFixed(2)}');
     } else {
       print('Booking cancelled.');
     }
