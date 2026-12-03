@@ -1,8 +1,16 @@
-# Dart take-home practice: Campus Bike Hire
+# Campus Bike Hire Major Activity
 
-The campus bike desk already has a Dart console app that accepts bookings and prints receipts. Run the starter and finish the menu and bike-code input, then repair rates, validation, payment, and the daily report. Allow up to two hours for the exercise. This activity is ungraded. Use the activity template linked below. Bring your program to the next lab so you can run it and explain your logic.
+The campus bike desk already has a Dart console app that accepts bookings and prints receipts. Run the starter and finish the menu and bike-code input, then repair rates, validation, payment, and the daily report. You have two hours. This individual major activity is worth 50 points.
 
 [Open the activity setup guide](https://github.com/HAU-6ADET/campus-bike-hire-practice-template/blob/main/SETUP.md) once the instructor grants access. Open lib/main.dart and run the starter before editing it.
+
+## Allowed tools and resources
+
+- **Allowed.** Use Visual Studio Code to edit your own code and its integrated terminal to run Dart and Git. Use GitHub only to open the assigned starter, work in your own private activity repository, push your work, and copy your commit link. You may consult the supplied Dart syntax reference.
+
+- **Canvas.** Use Canvas only to read the activity instructions and submit your GitHub commit URL.
+
+- **Prohibited.** No web searches, external documentation, other repositories, chat apps, help from other people, or copied code. Disable GitHub Copilot and any other AI or code-generation extensions before you start. Do not use ChatGPT or other AI tools. Work individually.
 
 ## What to repair
 
@@ -40,4 +48,22 @@ Show the number of paid bookings, bike count, rental hours, gross amount, discou
 - Try code 0 on an empty booking, a bike code of 9, a duration of 0, and payments of NaN and PHP 1.00. Retry valid input and check that only a paid booking changes the daily totals.
 - Try one booking with a staff pass and one without. Close a fresh session after cancelling the first booking.
 
-Use Dart console input, numeric parsing, a switch, conditionals, loops, and running totals. Run your checks before looking for help so you know which part of the program needs work.
+Use Dart console input, numeric parsing, a switch, conditionals, loops, and running totals. Run your checks in the VS Code terminal.
+
+## How it is graded
+
+| Criterion | Points | Evidence |
+| --- | ---: | --- |
+| Menu and code input | 5 | Displays the bike codes, names, and rates and reads a numeric bike code. |
+| Cargo rate | 5 | Uses the stated hourly rate and calculates the rental line correctly. |
+| Payment validation | 5 | Retries invalid, nonfinite, or insufficient payments. |
+| Paid-booking counter | 5 | Numbers receipts and counts only paid bookings. |
+| Duration validation | 5 | Accepts 1 to 8 whole hours and retries invalid durations. |
+| Net collections | 5 | Adds the amount payable for each paid booking. |
+| Readability | 10 | Uses clear names, consistent formatting, and readable prompts. |
+| Organization | 10 | Keeps the booking, payment, and reporting logic easy to follow and preserves the starter behavior outside the repairs. |
+| **Total** | **50** | |
+
+## Submit your exact commit
+
+Open the finished commit in your private activity repository on GitHub. Copy the full URL containing /commit/ and submit it using Website URL in Canvas.

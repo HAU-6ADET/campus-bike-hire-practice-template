@@ -70,6 +70,6 @@ git var GIT_AUTHOR_IDENT
 
 The first line should show your branch. The fetch and push URLs should point to your private repo in **HAU-6ADET**. The last line should show your own name and commit email. If it shows someone else's details, return to the launcher terminal or the new VS Code window and check again. These commands check local wiring. A successful VS Code clone confirms read access, and a successful push confirms write access.
 
-Use VS Code **Source Control** to commit and push on the lab computer. Check your new commit on GitHub and bring your program to the next lab. At the end of class, close the VS Code window, type `exit` in the launcher terminal or PowerShell window so its temporary credential is removed, and sign out of GitHub in the browser. Your local files remain in the work folder.
+Use VS Code **Source Control** to commit and push on the lab computer. Open the finished commit in your private activity repository on GitHub. Copy the full URL containing /commit/ and submit it using Website URL in Canvas. At the end of class, close the VS Code window, type `exit` in the launcher terminal or PowerShell window so its temporary credential is removed, and sign out of GitHub in the browser. Your local files remain in the work folder.
 
 Continue with the [activity instructions](README.md).
