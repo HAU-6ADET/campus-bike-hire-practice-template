@@ -12,6 +12,27 @@ The campus bike desk already has a Dart console app that accepts bookings and pr
 
 - **Prohibited.** No web searches, external documentation, other repositories, chat apps, help from other people, or copied code. Disable GitHub Copilot and any other AI or code-generation extensions before you start. Do not use ChatGPT or other AI tools. Work individually.
 
+## Build it in this order
+
+1. Make the menu usable first. Fill in the two bike rows and write the bike-code input. Enter a valid code and check that the app asks for hours. Until this works, the starter closes the booking and the later checks cannot run.
+2. Fix the rate and hours. Check that one hour of Cargo costs PHP 120.00 before discounts or service charges. Verify that eight hours works and nine hours asks again.
+3. Fix cash validation. Run a booking and try NaN, Infinity, or a cash amount below the total before entering valid cash. Only the valid payment should print a receipt.
+4. Fix the paid-booking count and daily collections. Use the receipt amount payable for net collections and check that cancellation changes neither total.
+
+## Quick checkpoint
+
+For a regular customer hiring a Standard bike for one hour, enter PHP 80.00 cash. Gross is PHP 70.00, service charge PHP 5.25, payable PHP 75.25, and change PHP 4.75. A paid booking increases the count by one and collections by PHP 75.25.
+
+## Definition of done
+
+- The menu shows both bike types, their codes and rates, and a valid code proceeds to hours.
+- Cargo uses the rate in the table, and hours outside 1 to 8 are rejected.
+- Invalid cash retries, and a paid booking prints exactly one receipt.
+- The two sample bookings show two paid transactions and PHP 332.39 in net collections. A cancelled-only session shows zero.
+- Run dart test, push your working lib/main.dart, and submit the exact GitHub commit URL in Canvas.
+
+Start with the menu check in dart test. Fix and rerun one behavior at a time. If a repair is unfinished at the deadline, submit the best runnable commit you have so it can receive partial credit.
+
 ## What to repair
 
 1. Fill in the menu with the codes, bike names, and hourly rates from the table. Follow the customer-name prompt as a pattern, then write the bike-code prompt and numeric parsing. Complete this step first so you can enter a rental line.

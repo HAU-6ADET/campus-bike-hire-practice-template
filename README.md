@@ -32,6 +32,8 @@ Use the [Dart syntax reference](DART_REFERENCE.md) if you need to look up parsin
 5. **Fix duration validation.** Enter nine hours and verify that the app asks for a new duration. Check that it still accepts eight hours.
 6. **Fix net collections.** Compare the receipt amount with the daily collections after a paid staff booking. Use the brief to work out which value should be added.
 
+See the [build order and definition of done](BRIEF.md#build-it-in-this-order) for a quick worked check and what to finish before submitting.
+
 ## How to check your work
 
 | Check | What should happen |
