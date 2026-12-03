@@ -1,6 +1,6 @@
 # Dart take-home practice: Campus Bike Hire
 
-The campus bike desk already has a Dart console app that accepts bookings and prints receipts. Two bugs and an unfinished counter are throwing off its totals. Run the starter and fix the three marked spots. This activity is ungraded. Use the activity template linked below. Bring your program to the next lab so you can run it and explain your logic.
+The campus bike desk already has a Dart console app that accepts bookings and prints receipts. Run the starter and complete five checks that cover rates, input, payment, and the daily report. Allow up to two hours for the exercise. This activity is ungraded. Use the activity template linked below. Bring your program to the next lab so you can run it and explain your logic.
 
 [Open the activity setup guide](https://github.com/HAU-6ADET/campus-bike-hire-practice-template/blob/main/SETUP.md) once the instructor grants access. Open lib/main.dart and run the starter before editing it.
 
@@ -9,6 +9,8 @@ The campus bike desk already has a Dart console app that accepts bookings and pr
 1. Compare the Cargo charge with the rental menu and correct the rate.
 2. Reject NaN, Infinity, and insufficient cash and keep asking until payment is valid.
 3. Finish the paid-booking counter where the app records a successful payment. Cancelled bookings should leave the counter unchanged.
+4. Fix rental duration validation so values above eight hours are rejected.
+5. Fix the amount used to calculate net collections in the daily report.
 
 ## Rental menu
 

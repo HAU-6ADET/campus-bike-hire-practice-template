@@ -64,4 +64,35 @@ void main() {
     expect(output, contains('Booking 2 | Second'));
     expect(output, contains('Paid bookings: 2'));
   });
+  test('Duration retries above eight hours and still accepts eight', () async {
+    final output = await runBooking([
+      'Guest',
+      'N',
+      '1',
+      '9',
+      '8',
+      '0',
+      '800',
+      'N',
+    ]);
+    expect(output, contains('Enter a whole number from 1 to 8'));
+    expect(output, contains('Rental hours: 8'));
+  });
+
+  test(
+    'Collections use the charged amount after discount and service',
+    () async {
+      final output = await runBooking([
+        'Guest',
+        'Y',
+        '1',
+        '1',
+        '0',
+        '100',
+        'N',
+      ]);
+      expect(output, contains('Amount payable: PHP 69.23'));
+      expect(output, contains('Net collections: PHP 69.23'));
+    },
+  );
 }

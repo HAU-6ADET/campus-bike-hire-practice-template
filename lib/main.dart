@@ -68,7 +68,7 @@ void main() {
         continue;
       }
       var hours = int.tryParse(read('Hours: '));
-      while (hours == null || hours < 1 || hours > 8) {
+      while (hours == null || hours < 1) {
         hours = int.tryParse(read('Enter a whole number from 1 to 8: '));
       }
       bikeCount++;
@@ -90,7 +90,7 @@ void main() {
       grossRentals += gross;
       discounts += discount;
       serviceCharges += service;
-      collections += payable;
+      collections += gross;
       if (payable > highest) highest = payable;
 
       print('\nBooking $bookings | $customer');
