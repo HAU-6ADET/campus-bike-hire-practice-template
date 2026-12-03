@@ -6,7 +6,7 @@
 
 ## Before you start
 
-Follow the [setup guide](SETUP.md) and create a private copy named **m5practice-CLASSCODE-USERNAME**. Fill in student.json in that copy. Read the [activity brief](BRIEF.html) for the rates and expected output.
+Follow the [setup guide](SETUP.md) and create a private copy named **m5practice-CLASSCODE-USERNAME**. Fill in student.json in that copy. Read the [activity brief](BRIEF.md) for the rates and expected output.
 
 ```sh
 dart pub get
