@@ -17,6 +17,14 @@ Future<String> runBooking(List<String> answers) async {
 }
 
 void main() {
+  test('Menu shows both rates and accepts a bike code', () async {
+    final output = await runBooking(['Guest', 'N', '2', '1', '0', '200', 'N']);
+    expect(output, contains('1 Standard PHP 70.00 per hour'));
+    expect(output, contains('2 Cargo    PHP 120.00 per hour'));
+    expect(output, contains('Bike code: '));
+    expect(output, contains('Hours: '));
+  });
+
   test('Cargo uses the rate from the menu', () async {
     final output = await runBooking(['Guest', 'N', '2', '1', '0', '200', 'N']);
     expect(output, contains('Gross: PHP 120.00'));

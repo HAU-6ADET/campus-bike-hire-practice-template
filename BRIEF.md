@@ -1,16 +1,17 @@
 # Dart take-home practice: Campus Bike Hire
 
-The campus bike desk already has a Dart console app that accepts bookings and prints receipts. Run the starter and complete five checks that cover rates, input, payment, and the daily report. Allow up to two hours for the exercise. This activity is ungraded. Use the activity template linked below. Bring your program to the next lab so you can run it and explain your logic.
+The campus bike desk already has a Dart console app that accepts bookings and prints receipts. Run the starter and finish the menu and bike-code input, then repair rates, validation, payment, and the daily report. Allow up to two hours for the exercise. This activity is ungraded. Use the activity template linked below. Bring your program to the next lab so you can run it and explain your logic.
 
 [Open the activity setup guide](https://github.com/HAU-6ADET/campus-bike-hire-practice-template/blob/main/SETUP.md) once the instructor grants access. Open lib/main.dart and run the starter before editing it.
 
 ## What to repair
 
-1. Compare the Cargo charge with the rental menu and correct the rate.
-2. Reject NaN, Infinity, and insufficient cash and keep asking until payment is valid.
-3. Finish the paid-booking counter where the app records a successful payment. Cancelled bookings should leave the counter unchanged.
-4. Fix rental duration validation so values above eight hours are rejected.
-5. Fix the amount used to calculate net collections in the daily report.
+1. Fill in the menu with the codes, bike names, and hourly rates from the table. Follow the customer-name prompt as a pattern, then write the bike-code prompt and numeric parsing. Complete this step first so you can enter a rental line.
+2. Compare the Cargo charge with the rental menu and correct the rate.
+3. Reject invalid, nonfinite, and insufficient payments, and keep asking until payment is valid.
+4. Finish the booking counter. Cancelled bookings should leave it unchanged.
+5. Retry rental durations above eight hours.
+6. Add each paid booking's amount payable to net collections.
 
 ## Rental menu
 

@@ -15,6 +15,12 @@ bool readYesNo(String prompt) {
   }
 }
 
+int? readBikeCode() {
+  // TODO: Prompt for a bike code and parse the input.
+  // Until this is filled in, the starter takes the safe exit.
+  return 0;
+}
+
 int? hourlyRate(int? code) {
   switch (code) {
     case 1:
@@ -59,8 +65,10 @@ void main() {
     var gross = 0;
 
     while (true) {
-      print('1 Standard | 2 Cargo | 0 Finish booking');
-      final code = int.tryParse(read('Bike code: '));
+      print('Rental menu');
+      // TODO: Display each bike code, name, and hourly rate from the brief.
+      print('0 Finish booking');
+      final code = readBikeCode();
       if (code == 0) break;
       final rate = hourlyRate(code);
       if (rate == null) {
