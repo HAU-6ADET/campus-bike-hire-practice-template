@@ -1,0 +1,67 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:test/test.dart';
+
+Future<String> runBooking(List<String> answers) async {
+  final app = await Process.start(Platform.resolvedExecutable, [
+    'run',
+    'lib/main.dart',
+  ]);
+  final output = app.stdout.transform(utf8.decoder).join();
+  final errors = app.stderr.transform(utf8.decoder).join();
+  app.stdin.writeln(answers.join('\n'));
+  await app.stdin.close();
+  expect(await app.exitCode, 0, reason: await errors);
+  return output;
+}
+
+void main() {
+  test('Cargo uses the rate from the menu', () async {
+    final output = await runBooking(['Guest', 'N', '2', '1', '0', '200', 'N']);
+    expect(output, contains('Gross: PHP 120.00'));
+  });
+
+  test('Cash retries nonfinite and insufficient payments', () async {
+    final output = await runBooking([
+      'Guest',
+      'N',
+      '1',
+      '1',
+      '0',
+      'NaN',
+      'Infinity',
+      '1',
+      '80',
+      'N',
+    ]);
+    expect('Enter a valid payment'.allMatches(output), hasLength(3));
+    expect(output, contains('Change: PHP 4.75'));
+  });
+
+  test('Only paid bookings are counted and numbered', () async {
+    final output = await runBooking([
+      'Guest',
+      'N',
+      '0',
+      'Y',
+      'First',
+      'N',
+      '1',
+      '1',
+      '0',
+      '80',
+      'Y',
+      'Second',
+      'N',
+      '1',
+      '1',
+      '0',
+      '80',
+      'N',
+    ]);
+    expect(output, contains('Booking 1 | First'));
+    expect(output, contains('Booking 2 | Second'));
+    expect(output, contains('Paid bookings: 2'));
+  });
+}

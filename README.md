@@ -1,13 +1,40 @@
-# Campus Bike Hire
+# 🚲 Campus Bike Hire
 
-Open BRIEF.html in a browser for the ungraded take-home instructions and sample totals. Start with lib/main.dart and use the Dart SDK to run your work.
+[![Made with Codex](https://img.shields.io/badge/Made_with-Codex-D97757)](https://tjakoen.github.io/notes/ten-times-zero)
+
+**Kind:** ungraded take-home practice. The app already takes bookings, calculates discounts and service charges, prints receipts, and shows a closing report. Your job is to repair two bugs and finish the booking counter.
+
+## Before you start
+
+Follow the [setup guide](SETUP.md) and create a private copy named **m5practice-CLASSCODE-USERNAME**. Fill in student.json in that copy. Read the [activity brief](BRIEF.html) for the rates and expected output.
 
 ```sh
+dart pub get
 dart run lib/main.dart
 ```
 
-Bring your program to the next lab and be ready to explain how it handles invalid input and tracks a paid booking.
+## What to fix
 
-Follow the [setup guide](SETUP.md) to create your private copy. Fill in student.json there. Run dart pub get, dart analyze, and dart test before you push.
+1. **Fix the Cargo rate.** Run a one-hour Cargo booking. Compare the gross amount with the rental menu and correct the rate.
+2. **Fix cash validation.** Try NaN, Infinity, and PHP 1.00 on a booking whose payable amount is higher. Each attempt should be rejected and the program should ask again. A valid payment should print one receipt.
+3. **Finish the paid-booking counter.** Fill in the TODO in the paid branch. Run two paid bookings and one cancellation. Check that the receipts are numbered in order and that only the two paid bookings count in the report.
 
-Start with one rental line and check the receipt total. Then add more rental lines, payment retries, and the end-of-session report. The brief includes a sample for each step.
+## How to check your work
+
+| Check | What should happen |
+|---|---|
+| Rental charge | The one-hour Cargo charge matches the brief. |
+| Payment retry | Invalid or insufficient cash never creates a receipt. |
+| Booking counter | Two paid bookings produce receipts 1 and 2 and a count of 2. An empty booking leaves the count at zero. |
+| Report | The two sample bookings produce PHP 332.39 in net collections and a PHP 166.20 average. |
+
+```sh
+dart analyze
+dart test
+```
+
+The starter has failing checks for the parts you will fix. Once the checks pass, commit and push your changes to your private copy. Bring it to the next lab so you can explain each change. There is no graded Canvas submission.
+
+---
+
+[How I use Codex](https://tjakoen.github.io/notes/ten-times-zero)
