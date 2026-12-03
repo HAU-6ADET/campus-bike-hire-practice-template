@@ -1,0 +1,38 @@
+<h2>Dart take-home practice: Campus Bike Hire</h2>
+<p>Build a Dart console app for the campus bike desk. The app should handle a queue of customers, print one receipt per paid booking, and report the day's totals when the desk closes. This activity is ungraded. Save your program locally and bring it to the next lab so you can run it and explain your logic.</p>
+
+<h3>Rental menu</h3>
+<table><caption>Hourly rental rates</caption><thead><tr><th scope="col">Code</th><th scope="col">Bike</th><th scope="col">Rate per hour</th></tr></thead><tbody>
+<tr><td>1</td><td>Standard</td><td>PHP 70.00</td></tr>
+<tr><td>2</td><td>Cargo</td><td>PHP 120.00</td></tr>
+<tr><td>3</td><td>Tandem</td><td>PHP 150.00</td></tr>
+<tr><td>0</td><td>Finish booking</td><td></td></tr>
+</tbody></table>
+
+<h3>Process a booking</h3>
+<ol>
+<li>Read the customer's nonblank name and staff pass status. Accept Y or N regardless of case and trim surrounding spaces.</li>
+<li>Show the menu and use a switch to select the bike type. For each rental line, ask for a whole number of hours from 1 to 8. A customer can hire more than one bike, including two of the same type. Keep valid lines when you retry an invalid entry.</li>
+<li>Code 0 ends the booking. If no rentals were entered, cancel the booking and skip payment. Otherwise, add the rental charges to get the gross amount, then apply the table below. Round the discount to centavos. Subtract it from the gross amount, then add a service charge of 7.5% of the discounted amount. Round the service charge to centavos before adding it.</li>
+<li>Read a cash payment. Retry nonnumeric, nonfinite, or insufficient amounts. Each retry replaces the previous attempt. Once payment is valid, compute change and print a numbered receipt. Include the customer, bike count, total hours, gross amount, discount, service charge, amount payable, cash, and change. Show money to two decimal places.</li>
+<li>After payment or cancellation, ask whether to process another customer. Retry answers other than Y or N. Start each new booking with fresh per-customer totals.</li>
+</ol>
+
+<table><caption>Discount on the gross rental amount</caption><thead><tr><th scope="col">Gross amount</th><th scope="col">Regular</th><th scope="col">Staff pass</th></tr></thead><tbody>
+<tr><td>Below PHP 200.00</td><td>0%</td><td>3%</td></tr>
+<tr><td>PHP 200.00 to below PHP 400.00</td><td>4%</td><td>8%</td></tr>
+<tr><td>PHP 400.00 or more</td><td>9%</td><td>12%</td></tr>
+</tbody></table>
+
+<h3>Close the desk</h3>
+<p>Show the number of paid bookings, bike count, rental hours, gross amount, discounts, service charges, net collections, average amount payable, and highest amount payable. Collections use the amount charged, and cash tendered appears on the receipt. Show zero for every total if no bookings were paid.</p>
+
+<h3>Check your program</h3>
+<ul>
+<li>A staff customer hires a standard bike for two hours and a cargo bike for one hour. The gross is PHP 260.00, the discount is PHP 20.80, the service charge is PHP 17.94, and the amount payable is PHP 257.14. With PHP 300.00 cash, change is PHP 42.86.</li>
+<li>A regular customer hires a standard bike for one hour and pays PHP 75.25. After both bookings, the report shows two paid bookings, three bikes, four rental hours, PHP 330.00 gross, PHP 20.80 in discounts, PHP 23.19 in service charges, and PHP 332.39 collected. The average is PHP 166.20 and the highest payable is PHP 257.14.</li>
+<li>Try code 0 on an empty booking, a bike code of 9, a duration of 0, and payments of NaN and PHP 1.00. Retry valid input and check that only a paid booking changes the daily totals.</li>
+<li>Try gross amounts on both discount boundaries and close a fresh session after cancelling the first booking.</li>
+</ul>
+
+<p>Use Dart console input, numeric parsing, a switch, conditionals, loops, and running totals. Run your checks before looking for help so you know which part of the program needs work.</p>
